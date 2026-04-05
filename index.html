@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>De-wise Matching Game</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="theme-dark">
+  <audio id="snd-start" src="assets/start.mp3" preload="auto"></audio>
+  <audio id="snd-win" src="assets/win_clap.mp3" preload="auto"></audio>
+  <audio id="snd-lose" src="assets/game_over.mp3" preload="auto"></audio>
+  <audio id="snd-flip" src="assets/flip.mp3" preload="auto"></audio>
+  <audio id="snd-match" src="assets/match.mp3" preload="auto"></audio>
+
+  <div class="app-container">
+    <header>
+      <div class="logo">DE-WISE<span>MATCH</span></div>
+      <div class="controls-grid">
+        <select id="difficulty">
+          <option value="easy">Easy (4x4)</option>
+          <option value="medium" selected>Medium (6x4)</option>
+          <option value="hard">Hard (6x6)</option>
+        </select>
+        <select id="theme">
+          <option value="emoji">Emoji</option>
+          <option value="animals">Animals</option>
+          <option value="fashion">Fashion</option>
+        </select>
+        <select id="timeLimit">
+          <option value="300">5 Mins</option>
+          <option value="420">7 Mins</option>
+          <option value="600">10 Mins</option>
+        </select>
+        <button id="startBtn" class="btn-primary" onclick="startGame()">🎮 Start Game</button>
+      </div>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat-card"><span>Moves</span><strong id="moveCount">0</strong></div>
+      <div class="stat-card"><span>Time Left</span><strong id="timer">5:00</strong></div>
+    </div>
+
+    <main class="game-container">
+      <div class="game-board" id="gameBoard"></div>
+    </main>
+
+    <section class="leaderboard-container" id="leaderboard"></section>
+  </div>
+
+  <div class="overlay" id="winPopup">
+    <div class="modal">
+      <h2 id="modalTitle">🎉 Mission Accomplished!</h2>
+      <div class="final-stats">
+        <p>Moves: <span id="finalMoves">0</span></p>
+        <p>Time Left: <span id="finalTime">0s</span></p>
+      </div>
+      <input type="text" id="playerName" placeholder="Your Name" />
+      <div class="modal-btns">
+        <button id="saveBtn" onclick="saveScore()" class="btn-primary">Save</button>
+        <button class="btn-outline" onclick="closePopup()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>
